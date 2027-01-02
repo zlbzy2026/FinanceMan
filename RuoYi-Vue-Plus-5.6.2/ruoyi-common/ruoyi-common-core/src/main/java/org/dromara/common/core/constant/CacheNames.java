@@ -16,10 +16,6 @@ package org.dromara.common.core.constant;
  */
 public interface CacheNames {
 
-    /**
-     * 演示案例
-     */
-    String DEMO_CACHE = "demo:cache#60s#10m#20";
 
     /**
      * 系统配置
@@ -36,10 +32,6 @@ public interface CacheNames {
      */
     String SYS_DICT_TYPE = "sys_dict_type";
 
-    /**
-     * 租户
-     */
-    String SYS_TENANT = GlobalConstants.GLOBAL_REDIS_KEY + "sys_tenant#30d";
 
     /**
      * 客户端
@@ -61,10 +53,6 @@ public interface CacheNames {
      */
     String SYS_DEPT = "sys_dept#30d";
 
-    /**
-     * OSS内容
-     */
-    String SYS_OSS = "sys_oss#30d";
 
     /**
      * 角色自定义权限
@@ -76,10 +64,6 @@ public interface CacheNames {
      */
     String SYS_DEPT_AND_CHILD = "sys_dept_and_child#30d";
 
-    /**
-     * OSS配置
-     */
-    String SYS_OSS_CONFIG = GlobalConstants.GLOBAL_REDIS_KEY + "sys_oss_config";
 
     /**
      * 在线用户

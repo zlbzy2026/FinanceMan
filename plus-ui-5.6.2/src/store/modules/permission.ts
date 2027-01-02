@@ -45,7 +45,24 @@ export const usePermissionStore = defineStore('permission', () => {
   const setSidebarRouters = (routes: RouteRecordRaw[]): void => {
     sidebarRouters.value = routes;
   };
+  /**
+   * 清理已注册的动态路由（切换账号/重新登录时调用，避免上一个用户的菜单路由残留）
+   */
+  const resetRoutes = (): void => {
+    addRoutes.value.forEach((route) => {
+      if (route.name && router.hasRoute(route.name)) {
+        router.removeRoute(route.name);
+      }
+    });
+    addRoutes.value = [];
+    routes.value = constantRoutes.slice();
+    sidebarRouters.value = constantRoutes.slice();
+    topbarRouters.value = [];
+    defaultRoutes.value = constantRoutes.slice();
+  };
   const generateRoutes = async (): Promise<RouteRecordRaw[]> => {
+    // 先清理上一次登录遗留的动态路由
+    resetRoutes();
     const res = await getRouters();
     const { data } = res;
     const sdata = JSON.parse(JSON.stringify(data));
@@ -122,7 +139,8 @@ export const usePermissionStore = defineStore('permission', () => {
 
     setRoutes,
     generateRoutes,
-    setSidebarRouters
+    setSidebarRouters,
+    resetRoutes
   };
 });
 

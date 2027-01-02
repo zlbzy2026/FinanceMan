@@ -152,7 +152,7 @@ public interface ISysUserService {
      * @param user 用户信息
      * @return 结果
      */
-    boolean registerUser(SysUserBo user, String tenantId);
+    boolean registerUser(SysUserBo user);
 
     /**
      * 修改用户信息
@@ -187,14 +187,6 @@ public interface ISysUserService {
      */
     int updateUserProfile(SysUserBo user);
 
-    /**
-     * 修改用户头像
-     *
-     * @param userId 用户ID
-     * @param avatar 头像地址
-     * @return 结果
-     */
-    boolean updateUserAvatar(Long userId, Long avatar);
 
     /**
      * 重置用户密码

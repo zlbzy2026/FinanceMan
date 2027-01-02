@@ -34,10 +34,6 @@ public class SysLogininforVo implements Serializable {
     @ExcelProperty(value = "序号")
     private Long infoId;
 
-    /**
-     * 租户编号
-     */
-    private String tenantId;
 
     /**
      * 用户账号

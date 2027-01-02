@@ -25,10 +25,6 @@ public class ProfileUserVo implements Serializable {
      */
     private Long userId;
 
-    /**
-     * 租户ID
-     */
-    private String tenantId;
 
     /**
      * 部门ID
@@ -68,7 +64,6 @@ public class ProfileUserVo implements Serializable {
     /**
      * 头像地址
      */
-    @Translation(type = TransConstant.OSS_ID_TO_URL)
     private Long avatar;
 
     /**

@@ -27,10 +27,6 @@ public class SysLogininfor implements Serializable {
     @TableId(value = "info_id")
     private Long infoId;
 
-    /**
-     * 租户编号
-     */
-    private String tenantId;
 
     /**
      * 用户账号

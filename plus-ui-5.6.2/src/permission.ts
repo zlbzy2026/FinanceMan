@@ -11,7 +11,7 @@ import { usePermissionStore } from '@/store/modules/permission';
 import { ElMessage } from 'element-plus/es';
 
 NProgress.configure({ showSpinner: false });
-const whiteList = ['/login', '/register', '/social-callback', '/register*', '/register/*'];
+const whiteList = ['/login', '/register', '/register*', '/register/*'];
 
 const isWhiteList = (path: string) => {
   return whiteList.some((pattern) => isPathMatch(pattern, path));
@@ -45,8 +45,11 @@ router.beforeEach(async (to, from, next) => {
               router.addRoute(route); // 动态添加可访问路由表
             }
           });
-          // @ts-expect-error hack方法 确保addRoutes已完成
-          next({ path: to.path, replace: true, params: to.params, query: to.query, hash: to.hash, name: to.name as string }); // hack方法 确保addRoutes已完成
+          // 重新按路径解析目标，避免沿用旧路由的 name（切换账号后旧路由已不存在导致 No match）
+          const resolved = router.resolve(to.fullPath);
+          const notFound = resolved.matched.length === 0 || resolved.matched[resolved.matched.length - 1].path === '/:pathMatch(.*)*';
+          // hack方法 确保addRoutes已完成
+          next({ path: notFound ? '/' : to.path, replace: true, query: to.query, hash: to.hash });
         }
       } else {
         next();
